@@ -1,0 +1,501 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TrackMyMoney — Private money tracking for Malaysians</title>
+<meta name="description" content="A private, offline-first money tracker built for Malaysia. Track spending, budgets and net worth, organise LHDN tax-relief receipts, and keep every ringgit on your own phone. No account, no cloud.">
+<link rel="icon" type="image/svg+xml" href="logo.svg">
+<link rel="stylesheet" href="fonts.css">
+<style>
+  :root{
+    color-scheme: light dark;
+    --paper:#eef2ee;
+    --paper-2:#e3e9e3;
+    --card:#ffffff;
+    --ink:#10241b;
+    --ink-soft:#35473f;
+    --muted:#5c6b63;
+    --brand:#178A5B;
+    --brand-deep:#0e5c3d;
+    --gold:#c98a1f;
+    --gold-soft:#e7b955;
+    --pos:#1ba46a;
+    --neg:#cf4a3c;
+    --line:#d6ddd6;
+    --line-soft:#e5eae4;
+    --shadow: 24px 40px 80px -32px rgba(10,40,28,.32);
+    --radius:20px;
+    --sans:"Hanken Grotesk",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,system-ui,sans-serif;
+    --display:"Fraunces",Georgia,"Times New Roman",serif;
+    --mono:"IBM Plex Mono",ui-monospace,"SF Mono","Cascadia Code","Consolas",monospace;
+    --maxw:1120px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --paper:#06120d;
+      --paper-2:#0a1a13;
+      --card:#0e1c15;
+      --ink:#eef4ef;
+      --ink-soft:#c2d3c9;
+      --muted:#8ba297;
+      --brand:#35c088;
+      --brand-deep:#6fe0ab;
+      --gold:#e6b64f;
+      --gold-soft:#f0cd7c;
+      --pos:#46cf92;
+      --neg:#f0685a;
+      --line:#1d2f26;
+      --line-soft:#16241d;
+      --shadow: 24px 44px 90px -34px rgba(0,0,0,.75);
+    }
+  }
+  :root[data-theme="light"]{
+    --paper:#eef2ee;--paper-2:#e3e9e3;--card:#ffffff;--ink:#10241b;--ink-soft:#35473f;
+    --muted:#5c6b63;--brand:#178A5B;--brand-deep:#0e5c3d;--gold:#c98a1f;--gold-soft:#e7b955;
+    --pos:#1ba46a;--neg:#cf4a3c;--line:#d6ddd6;--line-soft:#e5eae4;
+    --shadow:24px 40px 80px -32px rgba(10,40,28,.32);
+  }
+  :root[data-theme="dark"]{
+    --paper:#06120d;--paper-2:#0a1a13;--card:#0e1c15;--ink:#eef4ef;--ink-soft:#c2d3c9;
+    --muted:#8ba297;--brand:#35c088;--brand-deep:#6fe0ab;--gold:#e6b64f;--gold-soft:#f0cd7c;
+    --pos:#46cf92;--neg:#f0685a;--line:#1d2f26;--line-soft:#16241d;
+    --shadow:24px 44px 90px -34px rgba(0,0,0,.75);
+  }
+
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;background:var(--paper);color:var(--ink);
+    font-family:var(--sans);line-height:1.6;
+    -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+    overflow-x:hidden;
+  }
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px}
+  a{color:inherit}
+  img{max-width:100%;display:block}
+
+  .eyebrow{
+    font-family:var(--mono);font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;
+    color:var(--gold);font-weight:600;display:inline-flex;align-items:center;gap:.6em;margin:0 0 1rem;
+  }
+  .eyebrow::before{content:"";width:26px;height:1px;background:var(--gold);opacity:.7}
+
+  h1,h2,h3{margin:0;font-family:var(--display);font-optical-sizing:auto;text-wrap:balance;
+    letter-spacing:-.015em;line-height:1.06;font-weight:600}
+  h1{font-size:clamp(2.6rem,6vw,4.4rem);font-weight:600}
+  h2{font-size:clamp(2rem,3.7vw,3rem);font-weight:600}
+  h3{font-size:1.2rem;font-weight:600;letter-spacing:-.01em}
+  p{margin:0}
+  .lead{font-size:clamp(1.05rem,1.6vw,1.28rem);color:var(--ink-soft);max-width:34ch}
+
+  /* ---------- top bar ---------- */
+  header.bar{position:sticky;top:0;z-index:40;backdrop-filter:blur(14px);
+    background:color-mix(in srgb,var(--paper) 78%,transparent);border-bottom:1px solid var(--line-soft)}
+  .bar-in{display:flex;align-items:center;justify-content:space-between;height:66px}
+  .brand{display:flex;align-items:center;gap:.65rem;font-weight:800;letter-spacing:-.02em;font-size:1.08rem}
+  .mark{width:32px;height:32px;border-radius:9px;display:block;
+    box-shadow:0 3px 10px -3px rgba(10,40,28,.55)}
+  .bar-actions{display:flex;align-items:center;gap:1.4rem}
+  .navlink{font-size:.92rem;color:var(--muted);text-decoration:none;font-weight:500}
+  .navlink:hover{color:var(--ink)}
+  @media(max-width:720px){.navlink{display:none}}
+  .btn{
+    font-family:var(--sans);font-weight:600;font-size:.95rem;border:0;cursor:pointer;
+    padding:.7rem 1.2rem;border-radius:11px;text-decoration:none;display:inline-flex;align-items:center;gap:.5rem;
+    transition:transform .15s ease, box-shadow .2s ease, background .2s ease;
+  }
+  .btn-primary{background:var(--brand);color:#fff;box-shadow:0 10px 24px -10px var(--brand)}
+  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 16px 30px -12px var(--brand)}
+  .btn-ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+  .btn-ghost:hover{border-color:var(--brand);color:var(--brand)}
+  .theme-toggle{width:38px;height:38px;border-radius:10px;border:1px solid var(--line);background:var(--card);
+    color:var(--ink);cursor:pointer;display:grid;place-items:center;font-size:1rem;padding:0}
+  .theme-toggle:hover{border-color:var(--brand)}
+
+  /* ---------- hero ---------- */
+  .hero{position:relative;padding:clamp(3rem,7vw,6rem) 0 clamp(3rem,6vw,5rem);overflow:hidden}
+  .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(2rem,5vw,4rem);align-items:center}
+  @media(max-width:900px){.hero-grid{grid-template-columns:1fr;text-align:left}}
+  .hero p.lead{margin-top:1.4rem}
+  .rm-badge{display:inline-flex;gap:.5em;align-items:baseline;font-family:var(--mono);font-size:.8rem;
+    color:var(--muted);border:1px solid var(--line);background:var(--card);padding:.35rem .7rem;border-radius:999px;margin-bottom:1.6rem}
+  .rm-badge b{color:var(--pos);font-weight:600}
+  .cta-row{display:flex;gap:.8rem;flex-wrap:wrap;margin-top:2rem}
+  .cta-note{font-family:var(--mono);font-size:.74rem;color:var(--muted);margin-top:1.1rem;letter-spacing:.02em}
+
+  /* ledger stat chips under hero copy */
+  .ledger{margin-top:2.4rem;border:1px solid var(--line);border-radius:16px;background:var(--card);
+    box-shadow:var(--shadow);overflow:hidden;max-width:440px}
+  .ledger-row{display:flex;align-items:center;justify-content:space-between;gap:1rem;
+    padding:.85rem 1.1rem;border-bottom:1px solid var(--line-soft);font-size:.92rem}
+  .ledger-row:last-child{border-bottom:0}
+  .ledger-row .k{color:var(--muted);display:flex;align-items:center;gap:.6rem}
+  .dot{width:9px;height:9px;border-radius:3px;flex:none}
+  .num{font-family:var(--mono);font-variant-numeric:tabular-nums;font-weight:600;letter-spacing:-.01em}
+  .num.pos{color:var(--pos)} .num.neg{color:var(--neg)}
+
+  /* phone */
+  .phone{position:relative;width:min(300px,78vw);margin-inline:auto;padding:12px;
+    border-radius:44px;background:linear-gradient(160deg,#2a3a63,#0d183a);
+    box-shadow:var(--shadow), 0 0 0 1px rgba(255,255,255,.05) inset;}
+  .phone::before{content:"";position:absolute;top:16px;left:50%;transform:translateX(-50%);
+    width:34%;height:22px;background:#05080f;border-radius:0 0 14px 14px;z-index:3}
+  .phone-screen{border-radius:33px;overflow:hidden;background:#0b1122;position:relative;aspect-ratio:540/1200}
+  .phone-screen img{width:100%;height:100%;object-fit:cover;object-position:top}
+  .hero-phone{transform:rotate(2.2deg)}
+  .glow{position:absolute;inset:auto;z-index:-1;filter:blur(70px);opacity:.5;border-radius:50%}
+  .glow.a{width:420px;height:420px;background:radial-gradient(closest-side,var(--brand),transparent);
+    top:-6%;right:-4%;opacity:.28}
+  .glow.b{width:360px;height:360px;background:radial-gradient(closest-side,var(--gold-soft),transparent);
+    bottom:-10%;left:-8%;opacity:.22}
+
+  /* trust strip */
+  .strip{border-top:1px solid var(--line-soft);border-bottom:1px solid var(--line-soft);background:var(--paper-2)}
+  .strip-in{display:flex;flex-wrap:wrap;gap:1.4rem 2.6rem;justify-content:center;align-items:center;
+    padding:1.1rem 24px;font-family:var(--mono);font-size:.78rem;letter-spacing:.04em;color:var(--muted)}
+  .strip-in span{display:inline-flex;align-items:center;gap:.55rem}
+  .strip-in b{color:var(--ink);font-weight:600}
+  .tick{color:var(--pos);font-weight:700}
+
+  /* ---------- feature rows ---------- */
+  .section{padding:clamp(3.5rem,7vw,6rem) 0}
+  .feat{display:grid;grid-template-columns:1fr 1fr;gap:clamp(2rem,6vw,5rem);align-items:center}
+  .feat + .feat{margin-top:clamp(4rem,8vw,7rem)}
+  .feat.flip .feat-media{order:2}
+  @media(max-width:860px){
+    .feat{grid-template-columns:1fr;gap:2.4rem}
+    .feat.flip .feat-media{order:0}
+    .feat-media{max-width:340px}
+  }
+  .feat-copy p.body{color:var(--ink-soft);margin-top:1.1rem;font-size:1.05rem;max-width:42ch}
+  .mini{margin-top:1.6rem;display:grid;gap:.7rem}
+  .mini li{list-style:none;display:flex;gap:.7rem;align-items:flex-start;font-size:.97rem;color:var(--ink-soft)}
+  .mini li .m{color:var(--brand);font-family:var(--mono);font-weight:700;flex:none;line-height:1.5}
+  .feat-media{position:relative}
+
+  /* ---------- pro / pricing ---------- */
+  .pricing{background:var(--paper-2);border-top:1px solid var(--line-soft);border-bottom:1px solid var(--line-soft)}
+  .price-head{text-align:center;max-width:42ch;margin:0 auto 2.6rem}
+  .price-head p{color:var(--ink-soft);margin-top:1rem}
+  .plans{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem;max-width:820px;margin:0 auto}
+  @media(max-width:680px){.plans{grid-template-columns:1fr}}
+  .plan{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:1.8rem;position:relative}
+  .plan.pro{border-color:var(--gold);box-shadow:0 20px 50px -28px var(--gold)}
+  .plan .tier{font-family:var(--mono);font-size:.74rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+  .plan.pro .tier{color:var(--gold)}
+  .plan .price{font-size:2rem;font-weight:600;letter-spacing:-.015em;margin:.5rem 0 .2rem;
+    font-family:var(--display);font-optical-sizing:auto}
+  .plan .price small{font-family:var(--mono);font-size:.8rem;color:var(--muted);font-weight:500;letter-spacing:0}
+  .plan ul{list-style:none;padding:0;margin:1.3rem 0 0;display:grid;gap:.7rem}
+  .plan li{display:flex;gap:.65rem;font-size:.95rem;color:var(--ink-soft);align-items:flex-start}
+  .plan li .c{flex:none;color:var(--pos);font-weight:700;font-family:var(--mono)}
+  .plan.pro li .c{color:var(--gold)}
+  .badge-pill{position:absolute;top:-11px;right:20px;background:var(--gold);color:#1a1200;
+    font-family:var(--mono);font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;font-weight:700;
+    padding:.3rem .7rem;border-radius:999px}
+
+  /* ---------- CTA band ---------- */
+  .band{padding:clamp(3.5rem,7vw,5.5rem) 0}
+  .band-card{background:linear-gradient(150deg,#0c4a31,#178A5B);border-radius:28px;
+    padding:clamp(2.4rem,5vw,3.6rem);color:#fff;text-align:center;position:relative;overflow:hidden;
+    box-shadow:var(--shadow)}
+  .band-card h2{color:#fff}
+  .band-card p{color:rgba(255,255,255,.82);max-width:46ch;margin:1rem auto 0}
+  .band-card .cta-row{justify-content:center;margin-top:2rem}
+  .band .btn-primary{background:#fff;color:#0e5c3d;box-shadow:0 12px 30px -12px rgba(0,0,0,.5)}
+  .band .btn-ghost{color:#fff;border-color:rgba(255,255,255,.4)}
+  .band .btn-ghost:hover{border-color:#fff;color:#fff}
+  .band-card .coins{position:absolute;font-family:var(--mono);color:rgba(255,255,255,.09);
+    font-weight:700;font-size:5rem;pointer-events:none;user-select:none}
+  .coins.c1{top:-10px;left:20px} .coins.c2{bottom:-24px;right:24px}
+
+  /* ---------- footer ---------- */
+  footer{padding:3rem 0 3.5rem;border-top:1px solid var(--line-soft)}
+  .foot{display:flex;flex-wrap:wrap;gap:1.4rem;justify-content:space-between;align-items:center}
+  .foot .muted{color:var(--muted);font-size:.86rem}
+  .foot a{color:var(--muted);text-decoration:none}
+  .foot a:hover{color:var(--brand)}
+  .foot-links{display:flex;gap:1.4rem;flex-wrap:wrap;font-size:.9rem}
+  .disc{max-width:var(--maxw);margin:1.6rem auto 0;padding:0 24px;color:var(--muted);
+    font-size:.78rem;line-height:1.6;font-family:var(--mono);opacity:.85}
+
+  /* reveal */
+  .reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease, transform .7s ease}
+  .reveal.in{opacity:1;transform:none}
+  @media(prefers-reduced-motion:reduce){
+    .reveal{opacity:1;transform:none;transition:none}
+    html{scroll-behavior:auto}
+    .hero-phone{transform:none}
+  }
+  :focus-visible{outline:2px solid var(--brand);outline-offset:3px;border-radius:6px}
+</style>
+</head>
+<body>
+
+<header class="bar">
+  <div class="wrap bar-in">
+    <div class="brand"><img class="mark" src="logo.svg" alt="TrackMyMoney logo" width="32" height="32"> TrackMyMoney</div>
+    <nav class="bar-actions">
+      <a class="navlink" href="#features">Features</a>
+      <a class="navlink" href="#tax">Tax tracker</a>
+      <a class="navlink" href="#pricing">Pricing</a>
+      <button class="theme-toggle" id="themeBtn" aria-label="Switch theme" title="Switch light / dark">◐</button>
+      <a class="btn btn-primary" href="#get">Get the app</a>
+    </nav>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="glow a"></div>
+  <div class="glow b"></div>
+  <div class="wrap hero-grid">
+    <div class="hero-copy reveal">
+      <span class="rm-badge">Built for Malaysia · <b>RM</b> · LHDN relief</span>
+      <h1>Every ringgit,<br>on your phone —<br>and only your phone.</h1>
+      <p class="lead">A private money tracker that lives entirely on your device. Log spending, hold budgets, watch your net worth, and get your tax-relief receipts sorted before LHDN season.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="#get">Get the app →</a>
+        <a class="btn btn-ghost" href="#features">See how it works</a>
+      </div>
+      <p class="cta-note">No sign-up · No cloud account · Works fully offline</p>
+    </div>
+
+    <div class="feat-media reveal">
+      <div class="phone hero-phone">
+        <div class="phone-screen"><img src="screenshots/1.webp" alt="TrackMyMoney home screen showing a monthly ledger of income and expenses" width="540" height="1200" loading="eager"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TRUST STRIP -->
+<div class="strip">
+  <div class="wrap strip-in">
+    <span><b class="tick">✓</b> Offline-first, no account</span>
+    <span><b class="tick">✓</b> Multi-account net worth</span>
+    <span><b class="tick">✓</b> LHDN tax report</span>
+    <span><b class="tick">✓</b> Biometric app lock</span>
+    <span><b class="tick">✓</b> One-time Pro, no subscription</span>
+  </div>
+</div>
+
+<!-- FEATURES -->
+<section class="section" id="features">
+  <div class="wrap">
+
+    <!-- Analysis -->
+    <div class="feat reveal">
+      <div class="feat-copy">
+        <span class="eyebrow">Analysis</span>
+        <h2>Know exactly where it goes.</h2>
+        <p class="body">A clean breakdown of every category, every month. See the split at a glance, spot the leaks, and compare across time.</p>
+        <ul class="mini">
+          <li><span class="m">01</span> Category donut with live percentages</li>
+          <li><span class="m">02</span> Weekly and monthly views, free for everyone</li>
+          <li><span class="m">03</span> 6-month, yearly &amp; custom ranges with Pro</li>
+        </ul>
+      </div>
+      <div class="feat-media">
+        <div class="phone"><div class="phone-screen"><img src="screenshots/2.webp" alt="Spending analysis with a category donut chart" width="540" height="1200" loading="lazy"></div></div>
+      </div>
+    </div>
+
+    <!-- Budget -->
+    <div class="feat flip reveal">
+      <div class="feat-media">
+        <div class="phone"><div class="phone-screen"><img src="screenshots/3.webp" alt="Monthly budgets with progress bars for each category" width="540" height="1200" loading="lazy"></div></div>
+      </div>
+      <div class="feat-copy">
+        <span class="eyebrow">Budgets</span>
+        <h2>Budgets that stick around.</h2>
+        <p class="body">Set a limit per category and watch the bar fill as the month goes. Recurring budgets carry themselves forward — copy last month's plan in a tap.</p>
+        <ul class="mini">
+          <li><span class="m">01</span> Live "spent / left" on every category</li>
+          <li><span class="m">02</span> Recurring budgets roll into next month</li>
+          <li><span class="m">03</span> Copy a whole month's plan instantly</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Accounts -->
+    <div class="feat reveal">
+      <div class="feat-copy">
+        <span class="eyebrow">Accounts</span>
+        <h2>All your accounts, one net worth.</h2>
+        <p class="body">Cash, bank, e-wallet — Touch 'n Go, Maybank, whatever you carry. Every balance rolls into a single net-worth figure, with this month's movement per account.</p>
+        <ul class="mini">
+          <li><span class="m">01</span> Unlimited cash, bank &amp; e-wallet accounts</li>
+          <li><span class="m">02</span> Net worth updates as you log</li>
+          <li><span class="m">03</span> Monthly up / down per account</li>
+        </ul>
+      </div>
+      <div class="feat-media">
+        <div class="phone"><div class="phone-screen"><img src="screenshots/5.webp" alt="Accounts screen showing net worth across cash, bank and e-wallet" width="540" height="1200" loading="lazy"></div></div>
+      </div>
+    </div>
+
+    <!-- Tax relief (hero feature) -->
+    <div class="feat flip reveal" id="tax">
+      <div class="feat-media">
+        <div class="phone"><div class="phone-screen"><img src="screenshots/10.webp" alt="Tax relief report grouped by category with attached receipt thumbnails" width="540" height="1200" loading="lazy"></div></div>
+      </div>
+      <div class="feat-copy">
+        <span class="eyebrow">Tax tracker · Pro</span>
+        <h2>Tax season, already sorted.</h2>
+        <p class="body">Tag any expense that may qualify for relief, snap the receipt, and TrackMyMoney groups it all by LHDN category for the assessment year. Export a clean PDF — receipts attached — when it's time to file.</p>
+        <ul class="mini">
+          <li><span class="m">01</span> Relief categories: medical, lifestyle, education &amp; more</li>
+          <li><span class="m">02</span> Every receipt attached to its transaction</li>
+          <li><span class="m">03</span> One-tap PDF report with images embedded</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Bills -->
+    <div class="feat reveal">
+      <div class="feat-copy">
+        <span class="eyebrow">Bills</span>
+        <h2>Never miss a due date.</h2>
+        <p class="body">Rent, Unifi, postpaid — set the day and the account once. Get a reminder a few days before, so nothing slips.</p>
+        <ul class="mini">
+          <li><span class="m">01</span> Recurring bills with a monthly due day</li>
+          <li><span class="m">02</span> Reminders a set number of days ahead</li>
+          <li><span class="m">03</span> "Bill due" banner right on your ledger</li>
+        </ul>
+      </div>
+      <div class="feat-media">
+        <div class="phone"><div class="phone-screen"><img src="screenshots/6.webp" alt="Recurring bills list with due dates and amounts" width="540" height="1200" loading="lazy"></div></div>
+      </div>
+    </div>
+
+    <!-- Make it yours -->
+    <div class="feat flip reveal">
+      <div class="feat-media">
+        <div class="phone"><div class="phone-screen"><img src="screenshots/4.webp" alt="Category list with custom icons for each spending type" width="540" height="1200" loading="lazy"></div></div>
+      </div>
+      <div class="feat-copy">
+        <span class="eyebrow">Make it yours</span>
+        <h2>130+ icons. Four palettes. Your call.</h2>
+        <p class="body">Reorder categories, pick from a big hand-drawn icon set, and theme the whole app — Classic, Nature, Sunset or Sky, in light or dark. Ringgit by default; switch currency any time.</p>
+        <ul class="mini">
+          <li><span class="m">01</span> 62 icons free, the full library with Pro</li>
+          <li><span class="m">02</span> Four colour schemes, light &amp; dark</li>
+          <li><span class="m">03</span> Daily log reminder if you forget</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Privacy -->
+    <div class="feat reveal">
+      <div class="feat-copy">
+        <span class="eyebrow">Private by design</span>
+        <h2>Your data doesn't leave.</h2>
+        <p class="body">No account, no server, nothing synced anywhere by default. Lock the app behind Face ID or a PIN, and back up to an encrypted file only you can open.</p>
+        <ul class="mini">
+          <li><span class="m">01</span> 100% offline — no cloud, no tracking</li>
+          <li><span class="m">02</span> Biometric / PIN app lock</li>
+          <li><span class="m">03</span> Encrypted <span style="font-family:var(--mono)">.mtbak</span> backup &amp; restore</li>
+        </ul>
+      </div>
+      <div class="feat-media">
+        <div class="phone"><div class="phone-screen"><img src="screenshots/8.webp" alt="Settings showing app lock, Pro status and tax relief report" width="540" height="1200" loading="lazy"></div></div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- PRICING -->
+<section class="section pricing" id="pricing">
+  <div class="wrap">
+    <div class="price-head reveal">
+      <span class="eyebrow" style="justify-content:center">Pricing</span>
+      <h2>Free forever. Pro once.</h2>
+      <p>The everyday tracker is free with no limits and no ads. Unlock the power features with a single purchase — no subscription, ever.</p>
+    </div>
+    <div class="plans">
+      <div class="plan reveal">
+        <div class="tier">Free</div>
+        <div class="price">RM0 <small>always</small></div>
+        <ul>
+          <li><span class="c">✓</span> Unlimited transactions &amp; accounts</li>
+          <li><span class="c">✓</span> Recurring budgets &amp; bill reminders</li>
+          <li><span class="c">✓</span> Weekly &amp; monthly analysis</li>
+          <li><span class="c">✓</span> Receipt photos on any expense</li>
+          <li><span class="c">✓</span> 62 category icons · 4 themes</li>
+          <li><span class="c">✓</span> Encrypted backup &amp; restore</li>
+        </ul>
+      </div>
+      <div class="plan pro reveal">
+        <span class="badge-pill">One-time</span>
+        <div class="tier">Pro</div>
+        <div class="price">Unlock once <small>· lifetime</small></div>
+        <ul>
+          <li><span class="c">★</span> Everything in Free, plus —</li>
+          <li><span class="c">★</span> Tax-relief tagging &amp; LHDN PDF report</li>
+          <li><span class="c">★</span> 6-month, yearly &amp; custom analysis</li>
+          <li><span class="c">★</span> The full 130+ icon library</li>
+          <li><span class="c">★</span> No subscription, no renewals</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA BAND -->
+<section class="band" id="get">
+  <div class="wrap">
+    <div class="band-card reveal">
+      <span class="coins c1">RM</span><span class="coins c2">RM</span>
+      <span class="eyebrow" style="justify-content:center;color:var(--gold-soft)">Get started</span>
+      <h2>Start tracking tonight.</h2>
+      <p>Install TrackMyMoney, add your accounts, and log your first expense in under a minute. No account to create — just open it and go.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="mailto:business@muiz.my?subject=TrackMyMoney">Get the app →</a>
+        <a class="btn btn-ghost" href="#features">Browse features</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot">
+    <div class="brand"><img class="mark" src="logo.svg" alt="TrackMyMoney logo" width="32" height="32"> TrackMyMoney</div>
+    <div class="foot-links">
+      <a href="#features">Features</a>
+      <a href="#tax">Tax tracker</a>
+      <a href="#pricing">Pricing</a>
+      <a href="mailto:business@muiz.my">Contact</a>
+      <a href="privacy.html">Privacy</a>
+    </div>
+    <div class="muted">© <span id="yr"></span> TrackMyMoney · v1.0</div>
+  </div>
+  <p class="disc">Not affiliated with LHDN. Tax-relief categories and limits change yearly, TrackMyMoney helps you organise relief-tagged receipts; it is not tax advice. Verify eligibility and current limits with LHDN or a licensed tax agent.</p>
+</footer>
+
+<script>
+  // theme toggle (persist within session)
+  (function(){
+    var root=document.documentElement, btn=document.getElementById('themeBtn');
+    btn.addEventListener('click',function(){
+      var cur=root.getAttribute('data-theme');
+      if(!cur){ cur = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark':'light'; }
+      root.setAttribute('data-theme', cur==='dark'?'light':'dark');
+    });
+  })();
+  // year
+  document.getElementById('yr').textContent=new Date().getFullYear();
+  // scroll reveal
+  (function(){
+    var els=[].slice.call(document.querySelectorAll('.reveal'));
+    if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in')});return;}
+    var io=new IntersectionObserver(function(en){
+      en.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target);}});
+    },{threshold:.12,rootMargin:'0px 0px -8% 0px'});
+    els.forEach(function(e){io.observe(e)});
+  })();
+</script>
+</body>
+</html>
