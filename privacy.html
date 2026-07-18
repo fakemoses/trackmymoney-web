@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Privacy Policy — TrackMyMoney</title>
-<meta name="description" content="TrackMyMoney privacy policy. The app stores all data locally on your device — there is no account, no server, and no data collection.">
+<meta name="description" content="TrackMyMoney privacy policy. Your data stays in a local database on your device. No account, no server of ours, no data collection. The only outbound requests are optional investment price lookups and the one-time Pro purchase.">
 <link rel="icon" type="image/svg+xml" href="logo.svg">
 <link rel="stylesheet" href="fonts.css">
 <style>
@@ -84,46 +84,56 @@
 <main class="wrap">
   <span class="eyebrow">Legal</span>
   <h1>Privacy Policy</h1>
-  <p class="updated">Last updated: 6 July 2026</p>
+  <p class="updated">Last updated: 18 July 2026</p>
 
   <div class="card">
-    <p><b>The short version:</b> TrackMyMoney has no account, no server, and no cloud sync. Everything you enter — transactions, budgets, accounts, receipt photos — is stored only in a local database on your own device. We do not collect, see, or have access to any of it.</p>
+    <p><b>The short version:</b> TrackMyMoney has no account, no server of ours, and no cloud sync. Everything you enter — transactions, budgets, accounts, holdings, receipt photos — stays in a local database on your own device. We never collect, see, or store any of it. The only time the app goes online is when <em>you</em> choose to refresh investment prices (which sends only a ticker symbol, never your data) or make the optional one-time Pro purchase.</p>
   </div>
 
   <h2>Who this policy covers</h2>
   <p>This policy applies to the TrackMyMoney mobile app ("the app"), published by an independent developer ("we", "us"). If you have questions about this policy or the app, contact <a href="mailto:business@muiz.my">business@muiz.my</a>.</p>
 
-  <h2>Data we do not collect</h2>
-  <p>The app has no user accounts, no sign-up, and no backend server of its own. We do not operate any database of user information, and nothing you enter into the app — transaction amounts, categories, notes, receipt photos, or account balances — is transmitted to us or to any third party. There is no analytics or tracking SDK in the app.</p>
+  <h2>What we collect: nothing about you</h2>
+  <p>The app has no user accounts, no sign-up, and no backend server of its own. We do not operate any database of user information, and nothing you enter into the app — transaction amounts, categories, notes, receipt photos, account balances, or investment holdings — is ever transmitted to us. There is no analytics, advertising, or tracking SDK in the app. The only outbound network requests the app makes are the optional investment price lookups and the Pro purchase described below, and neither one sends your personal or financial data.</p>
 
   <h2>Where your data lives</h2>
   <p>All app data is stored locally on your device, in a private database and file storage area that only the app can access:</p>
   <ul>
-    <li><b>Transactions, budgets, accounts, categories and bills</b> are stored in a local SQLite database on your device.</li>
-    <li><b>Receipt photos</b> you attach to a transaction (for example, to organise a tax-relief-tagged expense) are saved as image files in the app's private storage on your device. They are never uploaded anywhere.</li>
+    <li><b>Transactions, budgets, accounts, categories, bills, and investment holdings</b> are stored in a local database on your device.</li>
+    <li><b>Receipt photos</b> you attach to a transaction (for example, to organise a relief-tagged expense) are saved as image files in the app's private storage on your device. They are never uploaded anywhere.</li>
     <li><b>Backup files</b> (<code>.mtbak</code>, <code>.json</code>, or <code>.csv</code>) are created only when you choose to export one, and are saved to a location you pick (your device storage or a share destination you select, such as your own cloud drive or email). We have no access to these files and no way to see their contents. If you set a password when creating an encrypted <code>.mtbak</code> backup, it is used only to encrypt the file on your device — we never see or store that password.</li>
   </ul>
   <p>Uninstalling the app, or using the in-app "Reset" option, permanently deletes this local data. Because we never hold a copy, we cannot recover it for you — please keep your own backups if you'd like one.</p>
+
+  <h2>Investment price updates (optional)</h2>
+  <p>If you use the investment tracking feature, the app can fetch current market prices for the holdings you choose to track. This happens <b>only when you trigger it</b> — by pulling to refresh or tapping the refresh button — and at most once automatically when you open the investments screen.</p>
+  <p>To do this, the app sends the <b>ticker symbol or identifier</b> of your market-priced holdings (for example <code>AAPL</code>, <code>1155.KL</code>, or <code>bitcoin</code>), or a currency code for exchange rates, to the relevant third-party price provider:</p>
+  <ul>
+    <li><b>Yahoo Finance</b> — stock and ETF prices and company/symbol search (<a href="https://legal.yahoo.com/us/en/yahoo/privacy/index.html" target="_blank" rel="noopener">privacy policy</a>)</li>
+    <li><b>Bank Negara Malaysia</b> — currency exchange rates (<a href="https://www.bnm.gov.my/privacy-policy" target="_blank" rel="noopener">privacy policy</a>)</li>
+    <li><b>CoinGecko</b> — cryptocurrency prices (<a href="https://www.coingecko.com/en/privacy" target="_blank" rel="noopener">privacy policy</a>)</li>
+  </ul>
+  <p>These requests contain only the symbol being priced. <b>No personal information, account details, balances, holding quantities, or transaction data are ever sent.</b> As with any internet request, the provider receives your device's IP address. The prices returned are stored locally on your device. If you never refresh prices — or enter them by hand, which is always available — the app makes no price requests at all, and every other feature continues to work with no network access.</p>
 
   <h2>Permissions the app requests, and why</h2>
   <table>
     <tr><th>Permission</th><th>Purpose</th></tr>
     <tr><td>Camera</td><td>Only used when you choose to photograph a receipt to attach to a transaction. The photo is saved locally; the app never accesses the camera without you tapping to do so.</td></tr>
     <tr><td>Biometric / device credential</td><td>Used only for the optional "App Lock" feature, which asks your device's own fingerprint, face, or PIN screen to unlock the app. This authentication is handled entirely by your device's operating system — we never receive, see, or store any biometric data.</td></tr>
-    <tr><td>Network access</td><td>Used only so Google Play Billing can process the optional one-time "Pro" purchase and confirm what you own. The app has no server of its own to send your data to, and functions fully offline otherwise.</td></tr>
+    <tr><td>Network access</td><td>Used for two optional things only: fetching public market prices when you refresh investments (sending just a ticker symbol), and processing the one-time Pro purchase through Google Play Billing. The app has no server of its own to send your data to, and otherwise works fully offline.</td></tr>
   </table>
 
   <h2>In-app purchases</h2>
   <p>TrackMyMoney offers a single, optional one-time "Pro" unlock. Purchases are processed entirely by Google Play Billing; we never see your payment details (card number, billing address, etc.) — Google handles the transaction and simply confirms to the app whether you own the Pro unlock. See <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google's Privacy Policy</a> for how Google Play handles that transaction.</p>
 
-  <h2>Advertising and third parties</h2>
-  <p>The app contains no advertising and no third-party analytics or tracking SDKs. We do not sell, rent, or share any data, because we do not collect any in the first place.</p>
+  <h2>Advertising and data sharing</h2>
+  <p>The app contains no advertising and no third-party analytics or tracking SDKs. We do not sell, rent, or share your data — there is none to share, because we never collect it. The only information that leaves your device is what you explicitly trigger: a ticker symbol sent to a price provider, or the purchase confirmation handled by Google Play. Neither identifies you or reveals your financial details.</p>
 
   <h2>Children's privacy</h2>
-  <p>TrackMyMoney is a general-purpose finance tool not directed at children, and we do not knowingly collect data from anyone, including children, since the app collects no data at all.</p>
+  <p>TrackMyMoney is a general-purpose finance tool not directed at children, and we do not knowingly collect data from anyone, including children, since the app collects no personal data at all.</p>
 
-  <h2>Tax relief tracking is not tax advice</h2>
-  <p>The app's optional Tax Tracker feature helps you tag and organise expenses that may qualify for LHDN tax relief, and export a summary. This is an organisational tool only, not tax advice — relief categories and limits change yearly, and you should verify eligibility and current limits with LHDN or a licensed tax agent. This data, like everything else in the app, stays on your device.</p>
+  <h2>Tax tracking is not tax advice</h2>
+  <p>The app's optional Tax Tracker feature helps you tag and organise expenses that may qualify for tax relief, and export a summary. This is an organisational tool only, not tax advice — relief categories and limits vary by country and change over time, and you should verify eligibility and current limits with your local tax authority or a licensed tax agent. This data, like everything else in the app, stays on your device.</p>
 
   <h2>Changes to this policy</h2>
   <p>If this policy changes, we'll update the "Last updated" date above and post the revised version at this same address. Continuing to use the app after a change means you accept the updated policy.</p>
