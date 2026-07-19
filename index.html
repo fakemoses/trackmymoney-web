@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>TrackMyMoney — Private money tracking for Malaysians</title>
-<meta name="description" content="A private, offline-first money tracker built for Malaysia. Track spending, budgets and net worth, organise LHDN tax-relief receipts, and keep every ringgit on your own phone. No account, no cloud.">
+<title>TrackMyMoney — Private money &amp; investment tracking</title>
+<meta name="description" content="A private, offline-first money tracker. Track spending, budgets, bills and investments with live prices, organise tax-relief receipts into a clean PDF, and keep it all on your own phone. No account, no cloud.">
 <link rel="icon" type="image/svg+xml" href="logo.svg">
 <link rel="stylesheet" href="fonts.css">
 <style>
@@ -174,6 +174,15 @@
   .mini li .m{color:var(--brand);font-family:var(--mono);font-weight:700;flex:none;line-height:1.5}
   .feat-media{position:relative}
 
+  /* generated-PDF paper sheets (tax section) */
+  .sheet-stack{position:relative;max-width:430px;margin-inline:auto;padding:6% 8% 8% 0}
+  .sheet{border:1px solid var(--line);border-radius:6px;background:#fff;
+    box-shadow:var(--shadow);transform:rotate(-1.4deg);position:relative;z-index:1}
+  .sheet.two{position:absolute;top:0;right:0;width:78%;transform:rotate(3.2deg);z-index:0;opacity:.95}
+  .badge-new{display:inline-block;font-family:var(--mono);font-size:.66rem;letter-spacing:.14em;
+    text-transform:uppercase;font-weight:700;color:#fff;background:var(--brand);
+    padding:.22rem .55rem;border-radius:6px;margin-left:.6rem;vertical-align:middle}
+
   /* ---------- pro / pricing ---------- */
   .pricing{background:var(--paper-2);border-top:1px solid var(--line-soft);border-bottom:1px solid var(--line-soft)}
   .price-head{text-align:center;max-width:42ch;margin:0 auto 2.6rem}
@@ -238,6 +247,7 @@
     <div class="brand"><img class="mark" src="logo.svg" alt="TrackMyMoney logo" width="32" height="32"> TrackMyMoney</div>
     <nav class="bar-actions">
       <a class="navlink" href="#features">Features</a>
+      <a class="navlink" href="#invest">Investments</a>
       <a class="navlink" href="#tax">Tax tracker</a>
       <a class="navlink" href="#pricing">Pricing</a>
       <button class="theme-toggle" id="themeBtn" aria-label="Switch theme" title="Switch light / dark">◐</button>
@@ -252,9 +262,9 @@
   <div class="glow b"></div>
   <div class="wrap hero-grid">
     <div class="hero-copy reveal">
-      <span class="rm-badge">Built for Malaysia · <b>RM</b> · LHDN relief</span>
+      <span class="rm-badge">Works in your currency · <b>RM $ € £ ¥</b> and more</span>
       <h1>Every ringgit,<br>on your phone —<br>and only your phone.</h1>
-      <p class="lead">A private money tracker that lives entirely on your device. Log spending, hold budgets, watch your net worth, and get your tax-relief receipts sorted before LHDN season.</p>
+      <p class="lead">A private money tracker that lives entirely on your device. Log spending, hold budgets, track your investments with live prices, and get your tax receipts sorted before filing season.</p>
       <div class="cta-row">
         <a class="btn btn-primary" href="#get">Get the app →</a>
         <a class="btn btn-ghost" href="#features">See how it works</a>
@@ -275,8 +285,8 @@
   <div class="wrap strip-in">
     <span><b class="tick">✓</b> Offline-first, no account</span>
     <span><b class="tick">✓</b> Multi-account net worth</span>
-    <span><b class="tick">✓</b> LHDN tax report</span>
-    <span><b class="tick">✓</b> Biometric app lock</span>
+    <span><b class="tick">✓</b> Investments &amp; live prices</span>
+    <span><b class="tick">✓</b> Tax report PDF</span>
     <span><b class="tick">✓</b> One-time Pro, no subscription</span>
   </div>
 </div>
@@ -336,20 +346,40 @@
       </div>
     </div>
 
-    <!-- Tax relief (hero feature) -->
-    <div class="feat flip reveal" id="tax">
+    <!-- Investments (new) -->
+    <div class="feat flip reveal" id="invest">
       <div class="feat-media">
-        <div class="phone"><div class="phone-screen"><img src="screenshots/10.webp" alt="Tax relief report grouped by category with attached receipt thumbnails" width="540" height="1200" loading="lazy"></div></div>
+        <div class="phone"><div class="phone-screen"><img src="screenshots/investments.webp" alt="Investment accounts showing stocks and funds with live prices and gain or loss" width="540" height="1200" loading="lazy"></div></div>
       </div>
+      <div class="feat-copy">
+        <span class="eyebrow">Investments · Pro<span class="badge-new">New</span></span>
+        <h2>Your portfolio, in the same picture.</h2>
+        <p class="body">Stocks, funds, fixed deposits, savings pockets, gold — tracked with cost basis and gain / loss, right beside your everyday accounts. Live prices for listed assets, and foreign holdings convert to your currency automatically.</p>
+        <ul class="mini">
+          <li><span class="m">01</span> Search any ticker — Bursa, US, crypto</li>
+          <li><span class="m">02</span> Buys, sells, dividends &amp; interest, with realised P&amp;L</li>
+          <li><span class="m">03</span> USD or HKD stock in an RM account? Converted for you</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Tax relief (hero feature) -->
+    <div class="feat reveal" id="tax">
       <div class="feat-copy">
         <span class="eyebrow">Tax tracker · Pro</span>
         <h2>Tax season, already sorted.</h2>
-        <p class="body">Tag any expense that may qualify for relief, snap the receipt, and TrackMyMoney groups it all by LHDN category for the assessment year. Export a clean PDF — receipts attached — when it's time to file.</p>
+        <p class="body">Tag any expense that may qualify for relief, snap the receipt, and TrackMyMoney groups it all by category for the assessment year. One tap exports a formal, referenced PDF — the actual report is on the right.</p>
         <ul class="mini">
           <li><span class="m">01</span> Relief categories: medical, lifestyle, education &amp; more</li>
-          <li><span class="m">02</span> Every receipt attached to its transaction</li>
-          <li><span class="m">03</span> One-tap PDF report with images embedded</li>
+          <li><span class="m">02</span> Every receipt referenced (R-01, R-02…) and appended</li>
+          <li><span class="m">03</span> Summary, itemised tables &amp; receipt appendix, ready to file</li>
         </ul>
+      </div>
+      <div class="feat-media">
+        <div class="sheet-stack">
+          <img class="sheet two" src="screenshots/taxpdf2.webp" alt="Second page of the generated tax report showing the receipt appendix" width="720" height="1017" loading="lazy">
+          <img class="sheet" src="screenshots/taxpdf1.webp" alt="Generated tax relief report PDF with summary table and itemised transactions" width="720" height="1017" loading="lazy">
+        </div>
       </div>
     </div>
 
@@ -373,12 +403,12 @@
     <!-- Make it yours -->
     <div class="feat flip reveal">
       <div class="feat-media">
-        <div class="phone"><div class="phone-screen"><img src="screenshots/4.webp" alt="Category list with custom icons for each spending type" width="540" height="1200" loading="lazy"></div></div>
+        <div class="phone"><div class="phone-screen"><img src="screenshots/dark.webp" alt="The ledger in full dark mode with category icons" width="540" height="1200" loading="lazy"></div></div>
       </div>
       <div class="feat-copy">
         <span class="eyebrow">Make it yours</span>
         <h2>130+ icons. Four palettes. Your call.</h2>
-        <p class="body">Reorder categories, pick from a big hand-drawn icon set, and theme the whole app — Classic, Nature, Sunset or Sky, in light or dark. Ringgit by default; switch currency any time.</p>
+        <p class="body">Reorder categories, pick from a big hand-drawn icon set, and theme the whole app — Classic, Nature, Sunset or Sky, in light or dark. And it works in your currency: RM, $, €, £, ¥ and more.</p>
         <ul class="mini">
           <li><span class="m">01</span> 62 icons free, the full library with Pro</li>
           <li><span class="m">02</span> Four colour schemes, light &amp; dark</li>
@@ -394,7 +424,7 @@
         <h2>Your data doesn't leave.</h2>
         <p class="body">No account, no server, nothing synced anywhere by default. Lock the app behind Face ID or a PIN, and back up to an encrypted file only you can open.</p>
         <ul class="mini">
-          <li><span class="m">01</span> 100% offline — no cloud, no tracking</li>
+          <li><span class="m">01</span> Offline by default — no cloud, no tracking</li>
           <li><span class="m">02</span> Biometric / PIN app lock</li>
           <li><span class="m">03</span> Encrypted <span style="font-family:var(--mono)">.mtbak</span> backup &amp; restore</li>
         </ul>
@@ -434,7 +464,8 @@
         <div class="price">Unlock once <small>· lifetime</small></div>
         <ul>
           <li><span class="c">★</span> Everything in Free, plus —</li>
-          <li><span class="c">★</span> Tax-relief tagging &amp; LHDN PDF report</li>
+          <li><span class="c">★</span> Investment tracking with live prices</li>
+          <li><span class="c">★</span> Tax tagging &amp; referenced PDF report</li>
           <li><span class="c">★</span> 6-month, yearly &amp; custom analysis</li>
           <li><span class="c">★</span> The full 130+ icon library</li>
           <li><span class="c">★</span> No subscription, no renewals</li>
@@ -470,9 +501,9 @@
       <a href="mailto:business@muiz.my">Contact</a>
       <a href="privacy.html">Privacy</a>
     </div>
-    <div class="muted">© <span id="yr"></span> TrackMyMoney · v1.0</div>
+    <div class="muted">© <span id="yr"></span> TrackMyMoney · v1.3</div>
   </div>
-  <p class="disc">Not affiliated with LHDN. Tax-relief categories and limits change yearly, TrackMyMoney helps you organise relief-tagged receipts; it is not tax advice. Verify eligibility and current limits with LHDN or a licensed tax agent.</p>
+  <p class="disc">Tax-relief categories and limits change yearly. TrackMyMoney helps you organise relief-tagged receipts; it is not tax or investment advice. Verify eligibility and current limits with your local tax authority or a licensed tax agent. Investment prices are indicative and may be delayed.</p>
 </footer>
 
 <script>
